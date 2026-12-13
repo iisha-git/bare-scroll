@@ -46,6 +46,7 @@ The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. JDK 17 has to be t
 | `app/src/main/java/com/barescroll/app/ui/theme/Theme.kt` | Black, white and grey theme. |
 | `gradle/libs.versions.toml` | Version catalog: AGP, Kotlin, Compose and library versions in one place. |
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Gradle 8.7 wrapper, so the project builds without a local Gradle install. |
+| `design/onboarding/` | The sixteen-screen onboarding design: the generator that holds the copy and timing, the sixteen stills at 1080x2400, the walkthrough video, and a README for regenerating it. Not app code. |
 | `app/build.gradle.kts` | App module: SDK levels, Compose, dependencies. |
 
 ## Documents
