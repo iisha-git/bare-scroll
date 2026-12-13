@@ -2,18 +2,17 @@
 
 Everything here comes from one file. `anim_gen.py` writes `anim.html`, which holds
 all sixteen screens in a single stage, with every element addressable, driven by
-`renderAt(t)`. The stills and the video are both rendered from that page, so copy
+`renderAt(t)`. The stills and the film are both rendered from that page, so copy
 and layout live in one place.
 
 ## What each part is
 
 - `anim_gen.py` the generator. Copy, layout, timing and the animation rules.
 - `anim.html` what it produces. Committed so you can open it in a browser
-  without running anything. Drag the scrollbar of time with
-  `renderAt(23.5)` in the console.
+  without running anything. Scrub time with `renderAt(23.5)` in the console.
 - `frames.py` renders the sixteen stills into `screens/`, 1080x2400, each
   sampled at the middle of its hold so nothing is caught mid-move.
-- `capture.py` renders the video frames into `frames/` at 30fps.
+- `capture.py` renders the film frames into `frames/` at 30fps.
 - `build_video.sh` the ffmpeg commands that turn `frames/` into the two mp4s.
 - `screens/` the sixteen stills, 1080x2400, named in flow order.
 - `video/bare-scroll-walkthrough.mp4` 1080x2400, 59.8s, and
@@ -48,21 +47,20 @@ place instead.
 
 ## Where the copy lives
 
-`LINE06` is the screen 06 headline, one string, no typed line breaks. The rest of
-the copy is in the `headblock()` call for each screen, and the button label and
-the line under it are the `LAB` and `ALT` arrays.
+`LINE06` is the screen 06 headline, one string, no typed line breaks. Each
+screen's label, heading and lead are in its `headblock()` call, and the button
+label and the line under it are the `LAB` and `ALT` arrays.
 
-## Open copy questions
-
-1. Screen 06 lead. The second sentence, "Those are the ones that come back,
-   starting tonight.", was cut because the new headline already makes that
-   promise. Restoring it is one edit to the 06 lead and a rebuild.
-2. Screen 16. The line under the button, "Five more minutes, once", is a product
-   promise nobody has agreed to yet. It is in the design; the question is whether
-   the app actually gives one grace period.
-3. Screen 07 lead. The last two sentences, "Reels is one of them. You get back
-   what you close.", were added late. If the framing of the permission block
-   changes, that pair is the most cuttable copy in it.
+The six leads on screens 06 to 11 are Isha's own wording and are locked. Do not
+reword them, add sentences or trim them. Screen 06's headline is hers too.
 
 The four permission screens (08 to 11) are counters, "Permission 1 of 4" through
 "4 of 4". Screen 07 sits before them and carries no counter.
+
+## Open copy question
+
+Screen 16 has a line under the button, "Five more minutes, once". That is a
+product promise nobody has agreed to yet, and it is the only place in the sixteen
+screens where the design commits the app to something undecided. Either the app
+really gives one grace period, or the line comes out of `ALT` in `anim_gen.py`
+and the film is rebuilt.

@@ -116,10 +116,10 @@ The previous version of this file described a two-screen welcome and a different
 - **The year figure was called a labelled projection.** Screen 4 states "182 of them are the phone's" with no projection label. Worth deciding before build, since honest numbers is a stated principle.
 - **The bottom tab bar** (Today, Block, Focus, Stats) is not in the onboarding frames, and screen 15 refers to "Block" by name, so the tab bar stays as the plan for the app shell.
 
-## Open copy questions
+## Copy that is locked
 
-From the package README, unanswered and left as they are:
+The six leads on screens 6 to 11 are Isha's own wording and are locked: no rewording, no added sentences, no trimming. Screen 6's headline is hers as well. `design/onboarding/README.md` records the same rule for anyone working in the generator.
 
-1. Screen 6 lead. The sentence "Those are the ones that come back, starting tonight." was cut because the headline already makes the promise. Restoring it is one edit and a rebuild.
-2. Screen 16. "Five more minutes, once" is a product promise nobody has agreed to yet: the question is whether the app actually gives one grace period.
-3. Screen 7 lead. "Reels is one of them. You get back what you close." was added late and is the most cuttable copy if the permission framing changes.
+## Open copy question
+
+Screen 16 has one line under the button, "Five more minutes, once". It is a product promise nobody has agreed to yet, and the only place in the sixteen screens where the design commits the app to something undecided. Either the app really gives one grace period, or the line comes out of the `ALT` array in `anim_gen.py` and the film is rebuilt.
