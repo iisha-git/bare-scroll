@@ -37,6 +37,8 @@ No API keys and no `local.properties` are needed. Android Studio writes the SDK 
 
 The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. JDK 17 has to be the JDK Gradle runs on.
 
+Checked on 14 December 2026: from a clean clone, with JDK 17 and Android SDK 34, this command finishes with `BUILD SUCCESSFUL` and writes a 9.4 MB `app-debug.apk`. The first run downloads Gradle 8.7 and the dependencies, so it takes a few minutes.
+
 ## Where things are
 
 | Path | What it is |
@@ -48,6 +50,20 @@ The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. JDK 17 has to be t
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Gradle 8.7 wrapper, so the project builds without a local Gradle install. |
 | `design/onboarding/` | The sixteen-screen onboarding design: the generator that holds the copy and timing, the sixteen stills at 1080x2400, the walkthrough video, and a README for regenerating it. Not app code. |
 | `app/build.gradle.kts` | App module: SDK levels, Compose, dependencies. |
+
+## What is built, and what is only design
+
+Built and running today: the project shell and the first two onboarding screens,
+time used today and the year at that pace as a 60-square grid, both with sample
+numbers labelled as samples on screen. Nothing else in the app is written,
+blocking included.
+
+Only design: the rest of the sixteen-screen onboarding. The frames and the
+walkthrough film are in `design/onboarding/`, and `SCREENS_AND_FLOWS.md` is the
+written spec. The turn, the first limit, the four permission screens, the
+channel and site pickers and the closing screen are not drawn in `app/src` yet,
+so the app opens on two screens, not sixteen. That is the next build job, not a
+build fault.
 
 ## Documents
 
